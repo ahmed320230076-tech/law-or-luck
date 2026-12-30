@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "law-or-luck"
+version = "0.1.0"
+description = "A formula fits my numbers. Is it a law, or luck? Tries every short formula and says how sure the best one is"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy>=1.25", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["matplotlib", "pytest", "ruff"]
+experiments = ["matplotlib"]
+
+[project.scripts]
+law-or-luck = "laworluck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "experiments"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]  # kept as it was
+src = ["src", "experiments"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]
