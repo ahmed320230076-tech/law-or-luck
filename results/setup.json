@@ -1,0 +1,86 @@
+{
+ "evolution": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 3,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 16.0,
+  "system": "Windows"
+ },
+ "honest": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 4,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 87.7,
+  "system": "Windows"
+ },
+ "museum": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 3,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 12.0,
+  "system": "Windows"
+ },
+ "need": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 3,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 125.5,
+  "system": "Windows"
+ },
+ "no_law": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 3,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 161.2,
+  "system": "Windows"
+ },
+ "signs": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 3,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 8.6,
+  "system": "Windows"
+ },
+ "speed": {
+  "cores": 8,
+  "laworluck": "0.1.0",
+  "numpy": "2.5.5",
+  "processes": 1,
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.13.1",
+  "quick": false,
+  "scipy": "1.18.1",
+  "seconds": 10.5,
+  "system": "Windows"
+ }
+}

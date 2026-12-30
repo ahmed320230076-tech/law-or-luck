@@ -18,7 +18,6 @@ FILES = {
 COUNTS = (4, 6, 10, 20)
 NOISES = (0.001, 0.01, 0.05)
 SEEDS = 200
-MOST_SIZE = 100  # a smooth curve is at most so many times larger than the errors
 
 
 def jobs(quick):
@@ -29,7 +28,7 @@ def jobs(quick):
 def draw_smooth(rng, rival, x, new, noise):
     """A Gaussian process at x and at the new places."""
     kind = rng.integers(len(rival.kinds))
-    size = rng.choice(SIZES[SIZES <= MOST_SIZE])
+    size = rng.choice(SIZES)
     scale = np.log if kind >= len(LENGTHS) else np.asarray
     t = scale(np.concatenate([x, new])) / np.ptp(scale(x))
     gap = (t[:, None] - t) / LENGTHS[kind % len(LENGTHS)]
@@ -68,8 +67,9 @@ def run(n, seed, quick):
         kind, truth, logs = draw(rng, race, new, noise)
         z = logs + noise * rng.normal(size=len(logs))
         verdict = race.judge(z[:n], logs=True)
-        best = verdict.top(1)[0]
-        right = int(kind == "formula" and best.name == truth)
-        row = (n, noise, seed, kind, truth, verdict.verdict, best.share, best.name, right)
+        # Not verdict.top: these y can be too large for a computer. Their ln is not.
+        name = race.formulas.name(race.rows[verdict.order[0]])
+        right = int(kind == "formula" and name == truth)
+        row = (n, noise, seed, kind, truth, verdict.verdict, verdict.share, name, right)
         rows.append((*row, float(verdict.rivals.sum()), *common.inside(verdict, new, z[n:])))
     return {"honest.csv": rows}

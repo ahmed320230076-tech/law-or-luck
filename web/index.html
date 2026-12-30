@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law or luck?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Law or luck?</h1>
+<p>Some numbers, and a formula that fits them. Is it a law of nature, or luck? This page tries every short formula, compares them
+with curves that can be bent to fit, and says what it would expect next. Choose famous numbers from the history of science, or use
+your own.</p>
+
+<div class="controls">
+  <label class="field wide">Numbers
+    <select id="exhibit"></select>
+  </label>
+  <div class="field" id="known-field">
+    <span><label for="known">Numbers known</label> <output id="known-value" for="known"></output></span>
+    <input id="known" type="range" min="3" max="6" step="1">
+  </div>
+  <button id="later" type="button" class="main-button">What came later</button>
+</div>
+
+<div id="own" hidden>
+  <label for="text">Two columns, x and y, both greater than 0. Points for decimals; spaces, tabs, commas or semicolons between.</label>
+  <textarea id="text" rows="7" spellcheck="false" autocomplete="off"></textarea>
+  <div class="buttons">
+    <button id="judge" type="button" class="main-button">Judge these numbers</button>
+    <button id="example" type="button">Put in an example</button>
+  </div>
+</div>
+
+<div id="story" role="status" aria-live="polite" aria-atomic="false">
+  <p id="verdict"></p>
+  <p id="message"></p>
+  <p id="history"></p>
+</div>
+
+<figure>
+  <div class="legend small" aria-hidden="true">
+    <span><i class="dot"></i>known then</span>
+    <span id="legend-later" hidden><i class="ring"></i>later</span>
+    <span><i class="band"></i>90% range of the next number, and its middle</span>
+  </div>
+  <p id="y-name" class="small" aria-hidden="true"></p>
+  <svg id="chart" tabindex="0" role="application" aria-label="Chart"></svg>
+  <figcaption>
+    <p id="cell" role="status" aria-live="polite"></p>
+    <p class="small">Point at the chart, or use the arrow keys, to read it.</p>
+  </figcaption>
+</figure>
+
+<section>
+  <h2>The candidates</h2>
+  <p class="small">All shares together are 100%. Blue: short formulas. Orange: curves with a free number.</p>
+  <ul id="bars"></ul>
+</section>
+
+<section>
+  <h2><label for="at">What comes at another x?</label></h2>
+  <div class="ask">
+    <input id="at" type="text" inputmode="decimal" autocomplete="off" placeholder="for example 12">
+    <button id="ask" type="button">Say it</button>
+  </div>
+  <p id="answer" role="status" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p>A short formula has at most five numbers and x's, like x ^ (3 / 2), with the signs + - * / ^ and the numbers 1 to 4. The unit in
+  front is free. The page tries them all, and keeps one of each shape. A formula that fits better gets a larger share, and so do five
+  kinds of curves with a free number: any power, any growth, any line, any hyperbola and any smooth curve. "Law" means that one
+  formula has at least 90% of all. What comes next is the forecast of all candidates together, each counted by its share.</p>
+  <details>
+    <summary>Read more: the shares, and what they cannot say</summary>
+    <p>Before any number is seen, one half of the chance belongs to the formulas and the other half to the five kinds of curves. Each
+    length from 1 to 5 gets the same part of the first half, and so does each shape of one length. This is a choice.</p>
+    <p>chance after the numbers = chance before &times; S<sup>&minus;(n &minus; 1) / 2</sup></p>
+    <p>S is the sum of the squared errors of ln y after the best unit, and n is how many numbers there are. This is what is left when
+    nobody knows the unit or how exact the numbers are, and all possibilities are averaged. For a curve with a free number, the
+    average also runs over that number: a curve that can fit anything pays for it.</p>
+    <p>The formulas are compared at eight test places. Two that agree there to eight digits count as one.</p>
+    <p>Not in the race: formulas with two free numbers, sines, and everything longer. If the truth is one of them, a smooth curve or
+    a short formula that is close takes its place. A law is never proved here. And the signs were chosen by somebody who knew these
+    laws already.</p>
+  </details>
+  <p id="sources" class="small"></p>
+</section>
+
+<footer class="small">Everything is calculated on your computer. Nothing is loaded from the network.</footer>
+</main>
+<script src="laws.js"></script>
+<script src="museum.js"></script>
+<script src="words.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

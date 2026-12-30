@@ -18,7 +18,18 @@ TURNED = "-/^"  # for these, A sign B and B sign A are two formulas
 X, NUMBER = -2, -1  # the kinds of a formula of length 1; all others are a place in SIGNS
 
 _SIZES = [0.417022, 3.720324, 1.114375, 2.302333, 1.846756, 0.692339, 4.186260, 2.845561]
-_ANGLES = [0.31, -0.42, 0.17, 0.55, -0.23, 0.48, -0.36, 0.09]
+# All digits are needed: with round angles some values lie exactly on a border of the rounding
+# below, and the same formula is taken for two.
+_ANGLES = [
+    0.3141592653589793,
+    -0.4226182617406994,
+    0.1736481776669303,
+    0.5446390350150271,
+    -0.224951054343865,
+    0.484809620246337,
+    -0.3583679495453002,
+    0.0871557427476582,
+]
 PLACES = np.array(_SIZES) * np.exp(0.01j * np.array(_ANGLES))
 DIGITS = 1e8  # compared are ln(size) and angle, in steps of 1 / DIGITS
 LARGEST = 1e100  # a formula beyond this, or below 1 / LARGEST, at a test place is left out
@@ -59,7 +70,8 @@ def _fingerprints(rows, shift):
 
 class _Seen:
     """Which rows were met before? Rounded in two ways, one shifted by a half: two equal values
-    that fall on both sides of a border in one way are safe in the other."""
+    that fall on both sides of a border in one way are safe in the other. No border lies at 0,
+    where many values are."""
 
     def __init__(self):
         self.known = [np.empty(0, np.uint64), np.empty(0, np.uint64)]
@@ -67,7 +79,7 @@ class _Seen:
     def new(self, rows):
         """True for every row that is met for the first time."""
         fresh = np.ones(len(rows), bool)
-        for way, shift in enumerate((0.0, 0.5)):
+        for way, shift in enumerate((0.25, 0.75)):
             marks = _fingerprints(rows, shift)
             unique, first, which = np.unique(marks, return_index=True, return_inverse=True)
             known = self.known[way]

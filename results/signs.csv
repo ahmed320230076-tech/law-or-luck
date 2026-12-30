@@ -1,0 +1,133 @@
+change,exhibit,verdict,share,formula,rivals
+as it is,boyle,law,0.911286,1 / x,0.025911
+as it is,kepler,undecided,0.433491,x ^ (3 / 2),0.566341
+as it is,kepler-modern,law,0.976773,x ^ (3 / 2),0.023227
+as it is,galileo-shelf,undecided,0.240832,x ^ (1 / 2),0.556381
+as it is,galileo-free,no short formula,0.014085,x ^ (1 / 3),0.968587
+as it is,coulomb,undecided,0.033727,1 / (x * x),0.778948
+as it is,titius,undecided,0.077117,(2 + (3 ^ (2 - x))) ^ x,0.632046
+as it is,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+as it is,moseley,undecided,0.109426,x ^ ((1 / x) - 2),0.814282
+as it is,kleiber,undecided,0.311114,x ^ (3 / 4),0.682527
+as it is,population,no short formula,0.000005,x ^ (3 * 4),0.999974
+without ^,boyle,law,0.907184,1 / x,0.016122
+without ^,kepler,no short formula,0.000000,3 - (4 * (x * (4 + x))),0.999999
+without ^,kepler-modern,no short formula,0.000000,2 - (3 * (x * (4 + x))),1.000000
+without ^,galileo-shelf,no short formula,0.000953,x,0.993018
+without ^,galileo-free,no short formula,0.000002,1,0.999994
+without ^,coulomb,undecided,0.071137,1 / (x * x),0.486011
+without ^,titius,no short formula,0.008012,(1 + x) / (4 + (4 - x)),0.949863
+without ^,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without ^,moseley,undecided,0.291766,1 / (x * (2 - x)),0.651917
+without ^,kleiber,no short formula,0.000001,1 + x,0.999998
+without ^,population,no short formula,0.000000,x,1.000000
+numbers 1 to 3,boyle,law,0.926223,1 / x,0.019752
+numbers 1 to 3,kepler,undecided,0.553503,x ^ (3 / 2),0.446436
+numbers 1 to 3,kepler-modern,law,0.985532,x ^ (3 / 2),0.014468
+numbers 1 to 3,galileo-shelf,undecided,0.309280,x ^ (1 / 2),0.441114
+numbers 1 to 3,galileo-free,no short formula,0.022618,x ^ (1 / 3),0.960225
+numbers 1 to 3,coulomb,undecided,0.049158,1 / (x * x),0.700900
+numbers 1 to 3,titius,undecided,0.170133,(2 + (3 ^ (2 - x))) ^ x,0.555396
+numbers 1 to 3,balmer,law,0.999997,1 / (1 - ((2 / x) ^ 2)),0.000001
+numbers 1 to 3,moseley,undecided,0.187400,x ^ ((1 / x) - 2),0.685986
+numbers 1 to 3,kleiber,no short formula,0.034967,x ^ (3 / (1 + 3)),0.952862
+numbers 1 to 3,population,no short formula,0.000001,x ^ (3 * 3),0.999992
+length up to 4,boyle,law,0.974264,1 / x,0.022162
+length up to 4,kepler,undecided,0.488956,x ^ (3 / 2),0.511044
+length up to 4,kepler-modern,law,0.981331,x ^ (3 / 2),0.018669
+length up to 4,galileo-shelf,undecided,0.299567,x ^ (1 / 2),0.553659
+length up to 4,galileo-free,no short formula,0.017698,x ^ (1 / 3),0.973614
+length up to 4,coulomb,undecided,0.043477,1 / (x * x),0.803289
+length up to 4,titius,undecided,0.074137,4 + (2 ^ x),0.680163
+length up to 4,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+length up to 4,moseley,undecided,0.133920,x ^ ((1 / x) - 2),0.797244
+length up to 4,kleiber,undecided,0.362968,x ^ (3 / 4),0.637029
+length up to 4,population,no short formula,0.000006,x ^ (3 * 4),0.999981
+"length up to 4, numbers 1 to 9",boyle,undecided,0.821353,1 / x,0.042038
+"length up to 4, numbers 1 to 9",kepler,undecided,0.175963,x ^ (3 / 2),0.823759
+"length up to 4, numbers 1 to 9",kepler-modern,law,0.921481,x ^ (3 / 2),0.078519
+"length up to 4, numbers 1 to 9",galileo-shelf,undecided,0.090664,x ^ (1 / 2),0.750536
+"length up to 4, numbers 1 to 9",galileo-free,no short formula,0.003998,x ^ (1 / 3),0.985122
+"length up to 4, numbers 1 to 9",coulomb,undecided,0.017205,1,0.887798
+"length up to 4, numbers 1 to 9",titius,undecided,0.022653,8 ^ (x / 4),0.754957
+"length up to 4, numbers 1 to 9",balmer,law,0.999999,x / (x - (4 / x)),0.000000
+"length up to 4, numbers 1 to 9",moseley,no short formula,0.018250,x ^ ((1 / x) - 2),0.972354
+"length up to 4, numbers 1 to 9",kleiber,undecided,0.110533,x ^ (3 / 4),0.868911
+"length up to 4, numbers 1 to 9",population,no short formula,0.000007,x ^ 9,0.999959
+20% for the formulas,boyle,undecided,0.845557,1 / x,0.096170
+20% for the formulas,kepler,undecided,0.160610,x ^ (3 / 2),0.839328
+20% for the formulas,kepler-modern,law,0.913143,x ^ (3 / 2),0.086857
+20% for the formulas,galileo-shelf,undecided,0.090228,x ^ (1 / 2),0.833797
+20% for the formulas,galileo-free,no short formula,0.003606,x ^ (1 / 3),0.991957
+20% for the formulas,coulomb,no short formula,0.010108,1 / (x * x),0.933754
+20% for the formulas,titius,undecided,0.026627,(2 + (3 ^ (2 - x))) ^ x,0.872950
+20% for the formulas,balmer,law,0.999999,x / (x - (4 / x)),0.000000
+20% for the formulas,moseley,no short formula,0.031783,x ^ ((1 / x) - 2),0.946057
+20% for the formulas,kleiber,undecided,0.102085,x ^ (3 / 4),0.895828
+20% for the formulas,population,no short formula,0.000001,x ^ (3 * 4),0.999994
+80% for the formulas,boyle,law,0.929347,1 / x,0.006606
+80% for the formulas,kepler,undecided,0.753578,x ^ (3 / 2),0.246131
+80% for the formulas,kepler-modern,law,0.994090,x ^ (3 / 2),0.005910
+80% for the formulas,galileo-shelf,undecided,0.413294,x ^ (1 / 2),0.238703
+80% for the formulas,galileo-free,undecided,0.051489,x ^ (1 / 3),0.885168
+80% for the formulas,coulomb,undecided,0.081117,1 / (x * x),0.468355
+80% for the formulas,titius,undecided,0.146620,(2 + (3 ^ (2 - x))) ^ x,0.300422
+80% for the formulas,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+80% for the formulas,moseley,undecided,0.281091,x ^ ((1 / x) - 2),0.522930
+80% for the formulas,kleiber,undecided,0.637391,x ^ (3 / 4),0.349581
+80% for the formulas,population,no short formula,0.000020,x ^ (3 * 4),0.999897
+without any power,boyle,law,0.914715,1 / x,0.022247
+without any power,kepler,law,0.995045,x ^ (3 / 2),0.004570
+without any power,kepler-modern,law,1.000000,x ^ (3 / 2),0.000000
+without any power,galileo-shelf,undecided,0.426670,x ^ (1 / 2),0.214063
+without any power,galileo-free,no short formula,0.011766,x ^ (1 / 3),0.973760
+without any power,coulomb,undecided,0.062526,1 / (x * x),0.590200
+without any power,titius,undecided,0.066750,(2 + (3 ^ (2 - x))) ^ x,0.681509
+without any power,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without any power,moseley,undecided,0.587175,x ^ ((1 / x) - 2),0.003443
+without any power,kleiber,undecided,0.837212,x ^ (3 / 4),0.145676
+without any power,population,no short formula,0.000004,x ^ (3 * 4),0.999979
+without any growth,boyle,law,0.905421,1 / x,0.032181
+without any growth,kepler,undecided,0.379727,x ^ (3 / 2),0.620126
+without any growth,kepler-modern,law,0.971133,x ^ (3 / 2),0.028867
+without any growth,galileo-shelf,undecided,0.213436,x ^ (1 / 2),0.606846
+without any growth,galileo-free,no short formula,0.011340,x ^ (1 / 3),0.974710
+without any growth,coulomb,undecided,0.030843,1 / (x * x),0.797853
+without any growth,titius,undecided,0.188525,(2 + (3 ^ (2 - x))) ^ x,0.100473
+without any growth,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without any growth,moseley,undecided,0.090917,x ^ ((1 / x) - 2),0.845694
+without any growth,kleiber,undecided,0.265766,x ^ (3 / 4),0.728802
+without any growth,population,no short formula,0.000004,x ^ (3 * 4),0.999979
+without any line,boyle,law,0.905421,1 / x,0.032181
+without any line,kepler,undecided,0.379727,x ^ (3 / 2),0.620126
+without any line,kepler-modern,law,0.971133,x ^ (3 / 2),0.028867
+without any line,galileo-shelf,undecided,0.222761,x ^ (1 / 2),0.589668
+without any line,galileo-free,no short formula,0.011341,x ^ (1 / 3),0.974707
+without any line,coulomb,undecided,0.029249,1 / (x * x),0.808301
+without any line,titius,undecided,0.066679,(2 + (3 ^ (2 - x))) ^ x,0.681847
+without any line,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without any line,moseley,undecided,0.090917,x ^ ((1 / x) - 2),0.845694
+without any line,kleiber,undecided,0.265766,x ^ (3 / 4),0.728802
+without any line,population,no short formula,0.000004,x ^ (3 * 4),0.999979
+without any hyperbola,boyle,law,0.923201,1 / x,0.013176
+without any hyperbola,kepler,undecided,0.379727,x ^ (3 / 2),0.620126
+without any hyperbola,kepler-modern,law,0.971133,x ^ (3 / 2),0.028867
+without any hyperbola,galileo-shelf,undecided,0.212072,x ^ (1 / 2),0.609359
+without any hyperbola,galileo-free,no short formula,0.011340,x ^ (1 / 3),0.974710
+without any hyperbola,coulomb,undecided,0.030784,1 / (x * x),0.798236
+without any hyperbola,titius,undecided,0.066960,(2 + (3 ^ (2 - x))) ^ x,0.680509
+without any hyperbola,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without any hyperbola,moseley,undecided,0.090917,x ^ ((1 / x) - 2),0.845694
+without any hyperbola,kleiber,undecided,0.265766,x ^ (3 / 4),0.728802
+without any hyperbola,population,no short formula,0.002717,x ^ (3 * 4),0.985805
+without any smooth curve,boyle,law,0.907928,1 / x,0.029501
+without any smooth curve,kepler,undecided,0.380391,x ^ (3 / 2),0.619462
+without any smooth curve,kepler-modern,law,0.971133,x ^ (3 / 2),0.028867
+without any smooth curve,galileo-shelf,undecided,0.220854,x ^ (1 / 2),0.593181
+without any smooth curve,galileo-free,undecided,0.183865,x ^ (1 / 3),0.589939
+without any smooth curve,coulomb,undecided,0.030159,1 / (x * x),0.802338
+without any smooth curve,titius,undecided,0.068401,(2 + (3 ^ (2 - x))) ^ x,0.673632
+without any smooth curve,balmer,law,1.000000,x / (x - (4 / x)),0.000000
+without any smooth curve,moseley,undecided,0.090966,x ^ ((1 / x) - 2),0.845612
+without any smooth curve,kleiber,undecided,0.278651,x ^ (3 / 4),0.715653
+without any smooth curve,population,no short formula,0.000004,x ^ (3 * 4),0.999979

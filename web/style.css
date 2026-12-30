@@ -1,0 +1,122 @@
+/* Colours by role. Text never wears them: only the chart and the bars do. */
+:root {
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --ink: #191919;
+  --muted: #666666;
+  --border: rgba(11, 11, 11, 0.1);
+  --edge: #767676;
+  --grid: #e6e6e6;
+  --formula: #1757ac;
+  --range: #c9daf2;
+  --later: #c2410c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --muted: #9c9c9c;
+    --border: rgba(255, 255, 255, 0.1);
+    --edge: #8a8a8a;
+    --grid: #333333;
+    --formula: #6fa8f5;
+    --range: #24405f;
+    --later: #f28b4b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* Sizes in rem follow the text size that a visitor has chosen in the browser. */
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 100%/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+main { max-width: 900px; margin: 0 auto; padding: 14px 16px 40px; }
+h1 { margin: 0 0 2px; font-size: 1.625rem; }
+h2 { margin: 0 0 4px; font-size: 1rem; }
+p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.small { font-size: 0.8125rem; color: var(--muted); }
+section, footer { margin: 24px 0 0; }
+a { color: inherit; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.field { display: flex; flex: 1 1 150px; min-width: 0; flex-direction: column; font-size: 0.8125rem; color: var(--muted); }
+.wide { flex: 2 1 280px; }
+output { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+select, button, textarea, input[type="text"] {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+select, textarea, input[type="text"] { width: 100%; font-size: 1rem; }
+textarea { display: block; margin: 6px 0 0; font-family: ui-monospace, Consolas, monospace; resize: vertical; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); }
+button { cursor: pointer; }
+.main-button { background: var(--ink); border-color: var(--ink); color: var(--surface); font-weight: 600; }
+button[aria-disabled="true"] { cursor: default; border-style: dashed; background: var(--surface); color: var(--muted); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+#own { margin: 12px 0 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.ask { display: flex; gap: 10px; max-width: 360px; }
+.ask button { flex: none; }
+#answer { min-height: 1.5em; margin: 8px 0 0; font-weight: 600; }
+
+/* Above the chart, so that what happens is seen next to it. Room for the usual lines, so that nothing jumps. */
+#story { min-height: 5.5em; margin: 12px 0 8px; }
+#verdict { margin: 0; font-size: 1.375rem; font-weight: 700; }
+#message { margin: 0 0 4px; }
+#story p:empty { display: none; }
+
+figure { margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+/* A finger that moves up or down scrolls the page. */
+#chart { display: block; width: 100%; height: 360px; cursor: crosshair; touch-action: pan-y; }
+#chart text { fill: var(--muted); font-size: 12px; }
+#chart .name { fill: var(--ink); }
+#chart .grid { stroke: var(--grid); stroke-width: 1; }
+#chart .range { fill: var(--range); stroke: var(--formula); stroke-width: 0.75; stroke-opacity: 0.6; }
+#chart .middle { fill: none; stroke: var(--formula); stroke-width: 2; }
+#chart .known { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+#chart .later { fill: var(--surface); stroke: var(--later); stroke-width: 2.5; }
+#chart .cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.legend i { display: inline-block; margin-right: 6px; vertical-align: middle; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.ring { width: 11px; height: 11px; border: 2.5px solid var(--later); border-radius: 50%; }
+.band { width: 20px; height: 11px; background: linear-gradient(var(--range) 40%, var(--formula) 40% 60%, var(--range) 60%); }
+#y-name { min-height: 1.5em; margin: 6px 0 0; color: var(--ink); }
+figcaption { margin: 6px 0 0; }
+#cell { min-height: 3em; margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+#bars { margin: 0; padding: 0; list-style: none; }
+#bars li { display: grid; grid-template-columns: minmax(0, 1fr) 6em; gap: 0 10px; padding: 4px 0; }
+#bars .words { overflow-wrap: anywhere; }
+#bars .share { text-align: right; font-variant-numeric: tabular-nums; }
+#bars .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--grid); }
+#bars .bar span { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--formula); }
+#bars .rival .bar span { background: var(--later); }
+
+summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 600; }
+
+@media (max-width: 560px) {
+  main { padding: 12px 12px 32px; }
+  figure { padding: 8px; }
+  #chart { height: 300px; }
+  #story { min-height: 8.5em; }
+  .controls button, .buttons button { flex: 1 1 40%; padding: 4px 8px; line-height: 1.25; }
+}

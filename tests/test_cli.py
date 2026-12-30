@@ -1,12 +1,15 @@
 """The command, with good and with hostile files; and the evolution of the notebook."""
 
+import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
 
+import laworluck
 from laworluck import cli, report
 from laworluck.evolution import OUR_SIGNS, evolve, free_unit_error, notebook, text, values
 from laworluck.museum import KEPLER, MUSEUM
@@ -164,7 +167,8 @@ def test_the_command_as_a_program(tmp_path):
     path = tmp_path / "n.csv"
     path.write_text(SQUARES, encoding="utf-8")
     command = [sys.executable, "-m", "laworluck", str(path), "--length", "2"]
-    done = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    env = os.environ | {"PYTHONPATH": str(Path(laworluck.__file__).parent.parent)}
+    done = subprocess.run(command, capture_output=True, text=True, timeout=60, env=env)
     assert done.returncode == 0 and "LAW" in done.stdout and done.stderr == ""
 
 
