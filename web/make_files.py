@@ -107,6 +107,34 @@ def same(old, new):
     return old == new
 
 
+def same_case(old, new):
+    """The limits of laws.test.mjs. Computers round powers differently in the last digit: then a few
+    of 170,000 formulas drop out of the race or come in, and the sample of the others changes."""
+    if not isinstance(old, dict) or old.keys() != new.keys():
+        return False
+    if not all(same(old[key], new[key]) for key in new.keys() - {"in_race", "rivals", "forecast"}):
+        return False
+    if abs(old["in_race"] - new["in_race"]) > 1e-4 * new["in_race"]:
+        return False
+    if np.shape(old["forecast"]) != np.shape(new["forecast"]):
+        return False
+    was, now = np.array(old["forecast"]), np.array(new["forecast"])
+    part = np.maximum(1e-4, 2e-3 * np.log(np.abs(now[:, 2] / now[:, 0])))[:, None]
+    return bool(
+        np.allclose(old["rivals"], new["rivals"], rtol=0, atol=1e-6)
+        and np.all(np.abs(was[:, :3] / now[:, :3] - 1) <= part)
+        and np.all(np.abs(was[:, 3] - now[:, 3]) <= 1e-3)
+    )
+
+
+def same_answers(old, new):
+    rest = [{key: v for key, v in one.items() if key != "cases"} for one in (old, new)]
+    cases = old.get("cases", [])
+    return (
+        same(*rest) and len(cases) == len(new["cases"]) and all(map(same_case, cases, new["cases"]))
+    )
+
+
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Write museum.js and fixtures.json.")
     parser.add_argument("--check", action="store_true", help="only say whether they are current")
@@ -123,7 +151,9 @@ def main(arguments=None):
     stale = []
     if not museum.is_file() or museum.read_text(encoding="utf-8") != text:
         stale.append("museum.js")
-    if not data.is_file() or not same(json.loads(data.read_text(encoding="utf-8")), answers):
+    if not data.is_file() or not same_answers(
+        json.loads(data.read_text(encoding="utf-8")), answers
+    ):
         stale.append("fixtures.json")
     if stale:
         print(f"{' and '.join(stale)} not up to date: run python web/make_files.py")
