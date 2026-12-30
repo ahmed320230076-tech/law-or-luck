@@ -161,6 +161,10 @@ def test_the_forecast_of_one_number(which):
     assert weights @ places[:, 0] + centre == pytest.approx(truth[-1], abs=5e-4)
     assert np.all(widths > 0) and weights @ widths[:, 0] < 3e-4
     assert rival.best_number(z - centre) == pytest.approx(0.8, abs=2e-3)
+    # The width is the size of the errors, a little larger because the unit is not known either.
+    best = rival.curve(np.array([[rival.best_number(z - centre)]]), x)[0]
+    size = np.std(z - best, ddof=1)
+    assert widths.min() == pytest.approx(size * np.sqrt(1 + 1 / 9), rel=1e-6)
 
 
 def test_numbers_without_any_error_are_no_problem():

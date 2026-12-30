@@ -43,6 +43,10 @@ def test_a_file(run):
     assert "x = 20: 1,200 (" in out
 
 
+def test_a_short_file_is_used_as_it_is(run):
+    assert "sample" not in run("--length", "2", content=SQUARES)[1]
+
+
 def test_the_list_of_formulas(run):
     _, out, _ = run("--show", "2", "--length", "3", content="1,2\n2,3.1\n3,3.9\n4,5.2\n")
     assert len(re.findall(r"y = [\d.]+ \* ", out)) == 2

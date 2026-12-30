@@ -163,15 +163,16 @@ def test_wrong_x(x, words):
         Race(x, formulas(2))
 
 
-@pytest.mark.parametrize("y", [[1, 2, 0], [1, 2, -1], [1, 2, np.inf], [1, 2]])
+@pytest.mark.parametrize("y", [[1, 2, 0], [0, -1, -2], [1, 2, -1], [1, 2, np.inf], [1, 2]])
 def test_wrong_y(y):
     with pytest.raises(Problem):
         Race([1, 2, 3], formulas(2)).judge(y)
 
 
-def test_wrong_new_x():
+@pytest.mark.parametrize("new", [[-1], [2, 0], [2, np.inf]])
+def test_wrong_new_x(new):
     with pytest.raises(Problem, match="greater than 0"):
-        Race([1, 2, 3], formulas(2)).judge([1, 2, 3]).forecast([-1])
+        Race([1, 2, 3], formulas(2)).judge([1, 2, 3]).forecast(new)
 
 
 def test_the_same_x_twice():

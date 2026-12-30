@@ -373,13 +373,18 @@ def test_only_results_of_the_full_run_are_in_the_folder():
 
 
 def test_the_results_are_those_of_this_code():
-    """A few rows worked out again: the museum with all numbers known."""
-    for key in ("kepler", "titius", "balmer"):
-        one = BY_KEY[key]
+    """The whole museum with all numbers known, worked out again."""
+    for key, one in BY_KEY.items():
         verdict = Race(one.x).judge(one.y)
         row, best = at(key), verdict.top(1)[0]
         assert (row["verdict"], row["formula"]) == (verdict.verdict, best.name)
         assert row["share"] == pytest.approx(best.share, abs=2e-6)
+        for new, was in zip(one.later, rows("museum_later", exhibit=key)):
+            assert (new.x, new.y, new.year, new.who) == tuple(
+                was[c] for c in ("x", "true", "year", "who")
+            )
+            assert was["middle"] == pytest.approx(verdict.forecast([new.x]).middle[0], rel=1e-5)
+        assert len(one.later) == len(rows("museum_later", exhibit=key))
     (last,) = rows("speed", length=5, repeat=0)
     ours = everything()
     assert (last["tried"], last["different"], last["shapes"]) == (
