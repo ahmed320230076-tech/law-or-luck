@@ -109,6 +109,8 @@ describe("the page in a browser", { skip: browser ? false : missing, timeout: 18
 
   test("every exhibit can be chosen", async () => {
     await visit();
+    // The letters are a little larger than usual: other computers have wider ones.
+    await run(`{ const s = document.createElement("style"); s.textContent = "#chart text { font-size: 14px }"; document.head.append(s); }`);
     for (const one of MUSEUM) {
       await choose("exhibit", one.key);
       await judged();

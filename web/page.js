@@ -171,7 +171,9 @@
       add(chart, "text", { x: EDGE.left - 6, y: sy(value) + 4, "text-anchor": "end" }, tick(value));
     }
     for (const value of ticks(axis.left, axis.right, log, width < 500 ? 4 : 8)) {
-      add(chart, "text", { x: sx(value), y: height - EDGE.bottom + 18, "text-anchor": "middle" }, tick(value, exhibit()?.key));
+      const label = add(chart, "text", { y: height - EDGE.bottom + 18, "text-anchor": "middle" }, tick(value, exhibit()?.key));
+      // A long number at the right end moves to the left, so that it stays inside the chart.
+      label.setAttribute("x", Math.min(sx(value), width - 1 - label.getComputedTextLength() / 2));
     }
     const name = exhibit() ? exhibit().x_name : "x";
     add(chart, "text", { class: "name", x: width - EDGE.right, y: height - 6, "text-anchor": "end" }, name);
